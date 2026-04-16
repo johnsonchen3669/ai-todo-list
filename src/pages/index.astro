@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="待辦清單 | Astro Todo List">
+  <main class="paper-grid min-h-screen px-4 py-10 text-stone-800 sm:px-6 lg:px-8">
+    <section class="mx-auto flex max-w-5xl flex-col gap-8 lg:flex-row lg:items-start">
+      <div class="glass-card overflow-hidden rounded-4xl border border-white/30 lg:w-88">
+        <div class="border-b border-amber-900/10 px-7 py-8">
+          <p class="text-sm font-semibold uppercase tracking-[0.35em] text-amber-700/80">Astro x Tailwind</p>
+          <h1 class="mt-3 text-4xl font-black leading-tight text-stone-900 sm:text-5xl">待辦清單</h1>
+          <p class="mt-4 text-sm leading-7 text-stone-600">
+            用乾淨的單頁互動管理今天要完成的事，資料會自動保存在瀏覽器。
+          </p>
+        </div>
+
+        <div class="space-y-4 px-7 py-6 text-sm text-stone-600">
+          <div class="flex items-center justify-between rounded-2xl bg-white/60 px-4 py-3">
+            <span>進度</span>
+            <strong id="todo-progress" class="text-base text-stone-900">0 / 0</strong>
+          </div>
+          <div class="rounded-2xl bg-amber-100/70 px-4 py-4 text-stone-700">
+            <p class="font-semibold text-amber-900">小提醒</p>
+            <p class="mt-2 leading-7">雙擊待辦文字可快速編輯，或使用卡片右側的編輯按鈕進入修改模式。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card flex-1 rounded-4xl border border-white/30 p-5 sm:p-7">
+        <form id="todo-form" class="flex flex-col gap-3 sm:flex-row" autocomplete="off">
+          <label class="sr-only" for="todo-input">新增待辦事項</label>
+          <input
+            id="todo-input"
+            name="todo"
+            class="ink-ring min-h-14 flex-1 rounded-2xl border border-amber-900/10 bg-white/85 px-5 text-base placeholder:text-stone-400"
+            type="text"
+            maxlength="120"
+            placeholder="例如：整理 Astro 專案設定"
+          />
+          <button
+            class="ink-ring min-h-14 rounded-2xl bg-amber-600 px-6 text-base font-semibold text-white transition hover:bg-amber-700"
+            type="submit"
+          >
+            新增項目
+          </button>
+        </form>
+
+        <div class="mt-5 flex flex-col gap-4 border-b border-amber-900/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap gap-2" id="filter-group" role="tablist" aria-label="待辦篩選">
+            <button class="ink-ring rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white" type="button" data-filter="all">
+              全部
+            </button>
+            <button class="ink-ring rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-stone-600 transition hover:bg-white" type="button" data-filter="active">
+              未完成
+            </button>
+            <button class="ink-ring rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-stone-600 transition hover:bg-white" type="button" data-filter="completed">
+              已完成
+            </button>
+          </div>
+
+          <p id="todo-summary" class="text-sm text-stone-500">目前沒有待辦事項</p>
+        </div>
+
+        <ul id="todo-list" class="mt-6 space-y-3"></ul>
+
+        <template id="todo-item-template">
+          <li class="group rounded-3xl border border-amber-900/10 bg-white/75 p-4 transition hover:-translate-y-0.5 hover:bg-white">
+            <div class="flex items-start gap-3">
+              <button
+                type="button"
+                class="todo-toggle ink-ring mt-1 flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 bg-white text-xs text-transparent transition"
+                aria-label="切換完成狀態"
+              >
+                ✓
+              </button>
+
+              <div class="min-w-0 flex-1">
+                <p class="todo-text wrap-break-word text-base font-medium leading-7 text-stone-800"></p>
+                <input
+                  class="todo-edit ink-ring hidden w-full rounded-2xl border border-amber-900/10 bg-amber-50 px-4 py-3 text-base text-stone-800"
+                  type="text"
+                  maxlength="120"
+                />
+              </div>
+
+              <div class="flex shrink-0 gap-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
+                <button
+                  type="button"
+                  class="todo-edit-button ink-ring rounded-full border border-amber-900/10 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900 transition hover:bg-amber-100"
+                >
+                  編輯
+                </button>
+                <button
+                  type="button"
+                  class="todo-delete ink-ring rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100"
+                >
+                  刪除
+                </button>
+              </div>
+            </div>
+          </li>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '../scripts/todo-app.ts';
+  </script>
+</Layout>

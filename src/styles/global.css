@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper: #f8f3e8;
+  --ink: #1f2937;
+  --accent: #d97706;
+  --accent-strong: #b45309;
+  --card: rgba(255, 251, 235, 0.82);
+  --line: rgba(120, 113, 108, 0.18);
+  --shadow: 0 24px 80px rgba(120, 53, 15, 0.15);
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12), transparent 20%),
+    linear-gradient(135deg, #fffaf0 0%, #fef3c7 55%, #fde68a 100%);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Noto Sans TC", "Segoe UI", sans-serif;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass-card {
+  backdrop-filter: blur(18px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.ink-ring:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.28);
+  outline-offset: 2px;
+}
